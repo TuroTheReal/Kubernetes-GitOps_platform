@@ -125,6 +125,19 @@ Raccourci P1 : `vagrant ssh artbernaS -c "kubectl get nodes"`
 - **GitOps / Argo CD** : l'agent TIRE Git (toutes les 3 min, ou Refresh / webhook), compare, applique. `selfHeal` = annule les modifs faites a la main, `prune` = supprime ce qui a disparu de Git.
 - **Adresse interne d'un Service** = `<service>.<namespace>.svc` (ex. `gitlab.gitlab.svc`, `kubernetes.default.svc`). Dans le cluster on utilise ca ; depuis l'exterieur : Ingress ou port (`-p`).
 
+
+## Mini-compréhension (probes / rollout)
+
+Métaphore : un **pod** = un cuisinier, le **Service** = le passe qui envoie les commandes.
+
+- **Readiness** = "t'es prêt à prendre des commandes ?". Le cuisinier qui se change est là mais pas prêt : on ne lui envoie rien, **on ne le vire pas**. (KO = retiré du Service, PAS tué.)
+- **Liveness** = "t'es encore vivant ?". Plus de réponse = on le croit mort = **remplacé**. (KO = conteneur tué et redémarré.)
+- **Rolling update** = changer d'équipe sans fermer : 1 nouveau entre, le chef attend son "prêt" (readiness), renvoie 1 ancien, recommence. Le chef n'écoute QUE "prêt".
+- **Running ≠ Ready** : Running = le conteneur tourne. Ready = la readiness passe. Un pod peut tourner sans être prêt.
+- **Image cassée** = le nouveau ne vient jamais = jamais "prêt" = les anciens restent (prod protégée). **Liveness cassée** = "prêt" puis remplacé en boucle = les anciens sont déjà partis (prod cassée).
+- **Probe** = un check envoyé par le **kubelet** à intervalle régulier (requête HTTP, connexion TCP ou commande), pas un ping réseau.
+- **CrashLoopBackOff** = K8s attend de plus en plus longtemps avant de relancer (10 s, 20 s, 40 s... 5 min) : la panne empire toute seule.
+
 ---
 
 ## Imbrication K8s : cluster > node > pod > conteneur
