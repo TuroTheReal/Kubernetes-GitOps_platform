@@ -1,14 +1,24 @@
+# VM IoT : tout le projet tourne dedans (P1/P2 en VMs imbriquees, P3/bonus en k3d).
+# Provider qemu (KVM) et pas VirtualBox : VirtualBox dans VirtualBox plante
+# (triple fault), et KVM plante si une VM VirtualBox tourne en meme temps.
+# Usage : vagrant up   (installe le plugin vagrant-qemu si absent)
+
 Vagrant.configure("2") do |config|
-    config.vm.box = "bento/ubuntu-26.04"
-    config.ssh.forward_agent = true
+    config.vagrant.plugins = ["vagrant-qemu"]
+    config.vm.box = "cloud-image/ubuntu-24.04"
+    config.vm.synced_folder ".", "/vagrant", disabled: true
     config.vm.define "IoT" do |server|
         server.vm.hostname = "IoT"
-        # IP joignable depuis le PC : app P3 -> http://192.168.57.10:8888
-        server.vm.network "private_network", ip: "192.168.57.10"
-        server.vm.provider "virtualbox" do |vb|
-            vb.memory = "12288"
-            vb.cpus = 8
-            vb.name = "IoT"
+        # Pas d'IP privee en mode user : ports du PC -> ports de la VM
+        server.vm.network "forwarded_port", guest: 8888, host: 8888   # app P3
+        server.vm.network "forwarded_port", guest: 8080, host: 8080   # UI Argo CD
+        server.vm.network "forwarded_port", guest: 80, host: 8081     # GitLab (Traefik)
+        server.vm.provider "qemu" do |qe|
+            qe.memory = "12G"
+            qe.smp = "8"
+            qe.ssh_port = 2222       # ssh IoT -> 127.0.0.1:2222
+            qe.disk_resize = "40G"
+            # cpu "host" par defaut : la VM voit VT-x -> elle peut lancer P1/P2
         end
         server.vm.provision "shell", path: "./server.sh"
     end
