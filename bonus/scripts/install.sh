@@ -72,5 +72,5 @@ kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.pas
 
 #ArgoCD UI (run manually, blocks the terminal):
 #kubectl port-forward svc/argocd-server -n argocd 8080:443 --address 0.0.0.0
-#then on the PC: https://192.168.57.10:8080 (user: admin)
+#then on the PC: https://localhost:8080 (user: admin)
 
