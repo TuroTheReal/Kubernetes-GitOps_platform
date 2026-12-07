@@ -59,6 +59,19 @@ echo "Installing GitLab (3-5 min)..."
 kubectl apply -f "$(dirname "$0")/../confs/gitlab.yaml"
 kubectl wait --for=condition=available deployment/gitlab -n gitlab --timeout=900s
 
+#create the public gitlab project, imported from github (skip if it exists)
+echo "Creating GitLab project (~30s)..."
+kubectl exec -n gitlab deploy/gitlab -- gitlab-rails runner '
+root = User.find_by_username("root")
+unless Project.find_by_full_path("root/artberna-Kubernetes-GitOps_platform")
+  Projects::CreateService.new(root,
+    name: "artberna-Kubernetes-GitOps_platform",
+    path: "artberna-Kubernetes-GitOps_platform",
+    visibility_level: Gitlab::VisibilityLevel::PUBLIC,
+    import_url: "https://github.com/TuroTheReal/artberna-Kubernetes-GitOps_platform.git"
+  ).execute
+end'
+
 #create argocd application (after gitlab: argo reads the repo hosted on it)
 kubectl apply -f "$(dirname "$0")/../confs/application.yaml"
 
