@@ -30,6 +30,6 @@ spec:
     spec:
       containers:
       - name: deuxmillequarantehuit                     # nom du conteneur dans le pod
-        image: public.ecr.aws/l6m2t8p7/docker-2048:latest    # l'image Docker
+        image: evilroot/docker-2048:latest
         ports:
         - containerPort: 80              # le port où l'app écoute

@@ -1,8 +1,6 @@
 Vagrant.configure("2") do |config|
     config.vm.box = "bento/ubuntu-22.04"
 
-    # Provider libvirt (KVM) : utilise dans la VM IoT (vmsetup)
-    # bento n'existe pas en libvirt -> generic/ubuntu2204 (interfaces aussi eth0/eth1)
     config.vm.provider "libvirt" do |lv, override|
         override.vm.box = "generic/ubuntu2204"
         override.vm.synced_folder ".", "/vagrant", type: "virtiofs"
@@ -11,7 +9,7 @@ Vagrant.configure("2") do |config|
         lv.memorybacking :access, :mode => "shared"   # requis par virtiofs
     end
 
-    # generic/* force DNS=4.2.2.1 (bloque a 42) -> DNS du reseau. Sans effet sur bento.
+    # generic/* force DNS=4.2.2.1 (bloque a 42) -> DNS du reseau.
     config.vm.provision "dns", type: "shell", inline: <<-SHELL
         grep -q 4.2.2.1 /etc/systemd/resolved.conf || exit 0
         sed -i '/^DNS=/d; s/^DNSSEC=.*/DNSSEC=no/' /etc/systemd/resolved.conf

@@ -1,8 +1,3 @@
-# VM IoT : tout le projet tourne dedans (P1/P2 en VMs imbriquees, P3/bonus en k3d).
-# Provider qemu (KVM) et pas VirtualBox : VirtualBox dans VirtualBox plante
-# (triple fault), et KVM plante si une VM VirtualBox tourne en meme temps.
-# Usage : vagrant up   (installe le plugin vagrant-qemu si absent)
-
 Vagrant.configure("2") do |config|
     config.vagrant.plugins = ["vagrant-qemu"]
     config.vm.box = "cloud-image/ubuntu-24.04"
