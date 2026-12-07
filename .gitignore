@@ -1,5 +1,5 @@
 # Vagrant
-.vagrant/
+.vagrant
 *.log
 
 # Secret K3s : ne jamais committer le token de join
