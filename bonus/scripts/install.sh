@@ -75,9 +75,12 @@ end'
 #create argocd application (after gitlab: argo reads the repo hosted on it)
 kubectl apply -f "$(dirname "$0")/../confs/application.yaml"
 
-#show gitlab root password
+#save gitlab root password in a secret (gitlab deletes its file after 24h), then show it
+if ! kubectl get secret gitlab-root -n gitlab > /dev/null 2>&1; then
+    kubectl create secret generic gitlab-root -n gitlab --from-literal=password="$(kubectl exec -n gitlab deploy/gitlab -- grep 'Password:' /etc/gitlab/initial_root_password | awk '{print $2}')"
+fi
 echo "GitLab root password:"
-kubectl exec -n gitlab deploy/gitlab -- grep 'Password:' /etc/gitlab/initial_root_password
+kubectl get secret gitlab-root -n gitlab -o jsonpath="{.data.password}" | base64 -d; echo
 
 #show argocd admin password
 echo "ArgoCD admin password:"
@@ -86,4 +89,9 @@ kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.pas
 #ArgoCD UI (run manually, blocks the terminal):
 #kubectl port-forward svc/argocd-server -n argocd 8080:443 --address 0.0.0.0
 #then on the PC: https://localhost:8080 (user: admin)
+
+#git push to gitlab without password, set ONCE on the PC in the app repo
+#(git asks the cluster for the password at each push, nothing stored):
+#git remote add gitlab http://gitlab.127.0.0.1.nip.io:8081/root/artberna-Kubernetes-GitOps_platform.git
+#git config credential.http://gitlab.127.0.0.1.nip.io:8081.helper '!f() { test "$1" = get || exit 0; echo username=root; echo "password=$(ssh IoT kubectl get secret gitlab-root -n gitlab -o jsonpath={.data.password} | base64 -d)"; }; f'
 
