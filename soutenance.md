@@ -1,6 +1,6 @@
 # Soutenance
 
-PC : `cd vmsetup && vagrant up` puis `ssh IoT` et `cd Kubernetes-GitOps_platform`
+PC : `mkdir -p /goinfre/$USER/iot-vagrant` (nouveau poste), `cd vmsetup && vagrant up` puis `ssh IoT` et `cd Kubernetes-GitOps_platform`
 
 ## P1
 ```bash
