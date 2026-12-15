@@ -20,6 +20,10 @@ apt-get install -y vagrant
 sudo -u vagrant -i vagrant plugin install vagrant-libvirt
 sudo -u vagrant -i vagrant plugin install fog-libvirt --plugin-version 0.12.2   # 0.16 -> warning libvirt_ip_command
 
+#libvirt is the default provider in this VM -> no need for --provider=libvirt
+grep -q VAGRANT_DEFAULT_PROVIDER /home/vagrant/.bashrc || \
+    echo 'export VAGRANT_DEFAULT_PROVIDER=libvirt' >> /home/vagrant/.bashrc
+
 if [ ! -d /home/vagrant/Kubernetes-GitOps_platform ]; then
     echo "Cloning the Kubernetes-GitOps_platform repo..."
     sudo -u vagrant git clone https://github.com/TuroTheReal/Kubernetes-GitOps_platform.git /home/vagrant/Kubernetes-GitOps_platform
