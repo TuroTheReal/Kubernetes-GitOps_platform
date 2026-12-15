@@ -2,11 +2,11 @@
 .vagrant
 *.log
 
-# Secret K3s : ne jamais committer le token de join
+# K3s secret: never commit the join token
 node-token
 **/node-token
 
-# Kubeconfig : identifiants admin du cluster
+# Kubeconfig: cluster admin credentials
 k3s.yaml
 *.kubeconfig
 *.pdf

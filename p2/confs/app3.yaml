@@ -1,35 +1,35 @@
-apiVersion: v1                           # version d'API des Services (le coeur de K8s)
-kind: Service                            # type d'objet : adresse fixe devant des pods
+apiVersion: v1                           # API version for Services (core K8s API)
+kind: Service                            # object type: stable address in front of pods
 metadata:
-  name: app3                             # nom du Service (= nom DNS interne, l'Ingress le cible)
+  name: app3                             # Service name (= internal DNS name, targeted by the Ingress)
 spec:
-  selector:                              # "j'envoie le trafic aux pods qui portent CETTE etiquette"
-    app: app3                            # doit etre EXACTEMENT l'etiquette des pods (template.metadata.labels)
+  selector:                              # "send traffic to the pods that carry THIS label"
+    app: app3                            # must match the pod label EXACTLY (template.metadata.labels)
   ports:
     - protocol: TCP
-      port: 80                           # 1re porte : le port ou le Service ecoute (celui qu'on appelle)
-      targetPort: 80                     # 2e porte : le port ou l'app ecoute dans le pod (= containerPort)
+      port: 80                           # 1st door: port the Service listens on (the one we call)
+      targetPort: 80                     # 2nd door: port the app listens on inside the pod (= containerPort)
 
 ---
 
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: app3                             # nom du Deployment
+  name: app3                             # Deployment name
   labels:
     app: app3
 spec:
-  replicas: 1                            # combien de pods
+  replicas: 1                            # number of pods
   selector:
-    matchLabels:                         # "les pods que je gère, ce sont ceux qui ont..."
+    matchLabels:                         # "the pods I manage are the ones with..."
       app: app3
-  template:                              # le MOULE pour fabriquer chaque pod
+  template:                              # the MOLD used to build each pod
     metadata:
       labels:
-        app: app3                        # l'étiquette collée sur chaque pod (= matchLabels)
+        app: app3                        # label put on each pod (= matchLabels)
     spec:
       containers:
-      - name: deuxmillequarantehuit                     # nom du conteneur dans le pod
+      - name: deuxmillequarantehuit                     # container name inside the pod
         image: evilroot/docker-2048:latest
         ports:
-        - containerPort: 80              # le port où l'app écoute
+        - containerPort: 80              # port the app listens on

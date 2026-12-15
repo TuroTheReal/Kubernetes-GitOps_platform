@@ -1,20 +1,20 @@
-apiVersion: networking.k8s.io/v1   # groupe "networking" de l'API K8s, version v1 (stable)
-kind: Ingress                      # type d'objet : table de tri HTTP (lue par Traefik)
+apiVersion: networking.k8s.io/v1   # "networking" group of the K8s API, version v1 (stable)
+kind: Ingress                      # object type: HTTP routing table (read by Traefik)
 metadata:
-  name: ingress-p2                 # nom de l'objet (kubectl get/describe ingress). Minuscules obligatoires.
+  name: ingress-p2                 # object name (kubectl get/describe ingress). Lowercase only.
 spec:
-  rules:                           # liste des regles de tri (chaque "-" = 1 regle)
-  - host: app1.com                 # regle 1 : si le Host demande = app1.com...
-    http:                          # ...pour le trafic HTTP...
-      paths:                       # ...liste des chemins (pages) a trier :
-      - path: /                    #   a partir de la page "/"
-        pathType: Prefix           #   Prefix = tout ce qui COMMENCE par "/" (= tout le site)
-        backend:                   #   destination :
+  rules:                           # list of routing rules (each "-" = 1 rule)
+  - host: app1.com                 # rule 1: if the requested Host = app1.com...
+    http:                          # ...for HTTP traffic...
+      paths:                       # ...list of paths (pages) to route:
+      - path: /                    #   starting from the "/" page
+        pathType: Prefix           #   Prefix = everything that STARTS with "/" (= the whole site)
+        backend:                   #   destination:
           service:
-            name: app1             #     le Service nomme app1
+            name: app1             #     the Service named app1
             port:
-              number: 80           #     son "port:" (pas le targetPort)
-  - host: app2.com                 # regle 2 : si le Host demande = app2.com
+              number: 80           #     its "port:" (not the targetPort)
+  - host: app2.com                 # rule 2: if the requested Host = app2.com
     http:
       paths:
       - path: /
@@ -24,8 +24,8 @@ spec:
             name: app2
             port:
               number: 80
-  - host:                          # regle 3 : PAS de host = n'importe quel site -> le defaut
-    http:                          # (Traefik teste d'abord les regles avec host, plus precises)
+  - host:                          # rule 3: NO host = any site -> the default
+    http:                          # (Traefik tries rules with a host first, they are more specific)
       paths:
       - path: /
         pathType: Prefix

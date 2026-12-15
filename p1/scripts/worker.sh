@@ -1,6 +1,6 @@
 #!/bin/bash
 
-echo "Installation de K3s en mode agent..."
+echo "Installing K3s in agent mode..."
 
 echo "Waiting for the server to be ready..."
 while [ ! -f /vagrant/secrets/node-token ]; do
