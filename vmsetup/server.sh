@@ -1,8 +1,8 @@
 #!/bin/bash
-set -e
+set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 
-echo "Setting up the IoT VM..."
+echo "Setting up the gitops-lab host VM..."
 apt-get update
 apt-get install -y git curl ca-certificates gnupg
 
@@ -24,9 +24,9 @@ sudo -u vagrant -i vagrant plugin install fog-libvirt --plugin-version 0.12.2   
 grep -q VAGRANT_DEFAULT_PROVIDER /home/vagrant/.bashrc || \
     echo 'export VAGRANT_DEFAULT_PROVIDER=libvirt' >> /home/vagrant/.bashrc
 
-if [ ! -d /home/vagrant/Kubernetes-GitOps_platform ]; then
-    echo "Cloning the Kubernetes-GitOps_platform repo..."
-    sudo -u vagrant git clone https://github.com/TuroTheReal/Kubernetes-GitOps_platform.git /home/vagrant/Kubernetes-GitOps_platform
+if [ ! -d /home/vagrant/kubernetes-gitops-lab ]; then
+    echo "Cloning the kubernetes-gitops-lab repo..."
+    sudo -u vagrant git clone https://github.com/TuroTheReal/kubernetes-gitops-lab.git /home/vagrant/kubernetes-gitops-lab
 fi
 
-echo "IoT VM ready. Connect with: ssh IoT"
+echo "Host VM ready. Connect with: ssh gitops-lab"

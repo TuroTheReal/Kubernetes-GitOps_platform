@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 for id in $(VBoxManage list vms | grep inaccessible | grep -oE '[0-9a-f-]{36}'); do
     echo "Removed ghost VM: $id"

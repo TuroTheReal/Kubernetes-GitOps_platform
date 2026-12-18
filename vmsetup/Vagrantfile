@@ -2,18 +2,18 @@ Vagrant.configure("2") do |config|
     config.vagrant.plugins = ["vagrant-qemu"]
     config.vm.box = "cloud-image/ubuntu-24.04"
     config.vm.synced_folder ".", "/vagrant", disabled: true
-    config.vm.define "IoT" do |server|
-        server.vm.hostname = "IoT"
+    config.vm.define "gitops-lab" do |server|
+        server.vm.hostname = "gitops-lab"
         # No private IP in user mode: PC ports -> VM ports
-        server.vm.network "forwarded_port", guest: 8888, host: 8888   # P3 app
+        server.vm.network "forwarded_port", guest: 8888, host: 8888   # 03 / 04 demo app
         server.vm.network "forwarded_port", guest: 8080, host: 8080   # Argo CD UI
         server.vm.network "forwarded_port", guest: 80, host: 8081     # GitLab (Traefik)
         server.vm.provider "qemu" do |qe|
             qe.memory = "12G"
             qe.smp = "8"
-            qe.ssh_port = 2222       # ssh IoT -> 127.0.0.1:2222
+            qe.ssh_port = 2222       # SSH alias gitops-lab -> 127.0.0.1:2222
             qe.disk_resize = "40G"
-            # cpu "host" by default: the VM sees VT-x -> it can run P1/P2
+            # cpu "host" by default: the VM sees VT-x -> it can run 01 / 02
         end
         server.vm.provision "shell", path: "./server.sh"
     end

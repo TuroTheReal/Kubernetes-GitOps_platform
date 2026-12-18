@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: http://gitlab.gitlab.svc/root/artberna-Kubernetes-GitOps_platform.git
+    repoURL: http://gitlab.gitlab.svc/root/kubernetes-gitops-lab-config.git
     targetRevision: main
     path: .
   destination:

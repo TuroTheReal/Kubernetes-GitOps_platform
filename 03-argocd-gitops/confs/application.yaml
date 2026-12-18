@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/TuroTheReal/artberna-Kubernetes-GitOps_platform.git
+    repoURL: https://github.com/TuroTheReal/kubernetes-gitops-lab-config.git
     targetRevision: main
     path: .
   destination:
